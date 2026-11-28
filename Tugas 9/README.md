@@ -180,27 +180,3 @@ php -S localhost:8000 -t public
 ```
 
 5. Buka [http://localhost:8000](http://localhost:8000) di browser. Database dibuat otomatis tanpa import manual. Tekan `Ctrl+C` untuk menghentikan server.
-
-## 8. Pengujian Fungsional
-
-Pengujian dilakukan secara manual dengan skenario berikut. Kolom status perlu diisi setelah pengujian langsung pada komputer lokal; hasil yang diharapkan bukan klaim bahwa pengujian telah berhasil.
-
-| No. | Skenario | Hasil yang diharapkan | Status |
-| --- | --- | --- | --- |
-| 1 | Membuka beranda | Halaman tampil dan database dibuat otomatis | Belum diverifikasi |
-| 2 | Mengisi formulir valid | Data siswa berhasil disimpan | Belum diverifikasi |
-| 3 | Membuka daftar siswa | Data yang tersimpan tampil dalam tabel | Belum diverifikasi |
-| 4 | Mengedit data siswa | Perubahan tersimpan dan tampil pada daftar | Belum diverifikasi |
-| 5 | Menghapus data siswa | Data hilang setelah konfirmasi | Belum diverifikasi |
-| 6 | Mengirim formulir kosong | Input ditolak | Belum diverifikasi |
-| 7 | Menjalankan ulang server | Data tetap tersimpan | Belum diverifikasi |
-
-## 9. Kesimpulan
-
-Tugas ini menghasilkan aplikasi web pendaftaran siswa baru yang mengimplementasikan empat operasi dasar CRUD dengan PHP Native dan SQLite. Penggunaan PDO memungkinkan pengolahan data melalui perintah SQL dan prepared statements. SQLite menyederhanakan kebutuhan instalasi karena tidak memerlukan server database terpisah. Implementasi ini menunjukkan hubungan antara antarmuka web, logika program PHP, dan penyimpanan data. Pengujian langsung tetap diperlukan untuk memastikan seluruh fitur berjalan pada lingkungan pengguna.
-
-## 10. Referensi
-
-- Petani Kode. [Tutorial PHP dan MySQL: Membuat Aplikasi CRUD Pendaftaran Siswa Baru](https://www.petanikode.com/tutorial-php-mysql/).
-- PHP Documentation. [PDO_SQLITE](https://www.php.net/manual/en/ref.pdo-sqlite.php).
-- SQLite Documentation. [SQLite](https://www.sqlite.org/docs.html).
