@@ -1,0 +1,1 @@
+<?php require 'config.php';verify();try{$db->prepare('INSERT INTO calon_siswa (nama,alamat,jenis_kelamin,agama,sekolah_asal) VALUES (?,?,?,?,?)')->execute(fields());flash('Pendaftaran berhasil disimpan.');go('index.php');}catch(InvalidArgumentException $e){flash($e->getMessage());go('form-daftar.php');}

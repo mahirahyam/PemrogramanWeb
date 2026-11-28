@@ -1,0 +1,1 @@
+<?php require 'config.php';require_admin();verify();$id=(int)($_POST['id']??0);student($db,$id);$db->prepare('DELETE FROM calon_siswa WHERE id=?')->execute([$id]);flash('Data berhasil dihapus.');go('list-siswa.php');

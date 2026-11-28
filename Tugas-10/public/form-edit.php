@@ -1,0 +1,1 @@
+<?php require 'config.php';require_admin();$row=student($db,(int)($_GET['id']??0));$title='Edit siswa';require 'header.php';?><section class="panel narrow"><h1>Edit data siswa</h1><form action="proses-edit.php" method="post"><?php require 'form-siswa.php';?></form><p><a href="list-siswa.php">Kembali ke daftar</a></p></section><?php require 'footer.php';?>

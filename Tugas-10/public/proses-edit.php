@@ -1,0 +1,1 @@
+<?php require 'config.php';require_admin();verify();$id=(int)($_POST['id']??0);student($db,$id);try{$db->prepare('UPDATE calon_siswa SET nama=?,alamat=?,jenis_kelamin=?,agama=?,sekolah_asal=? WHERE id=?')->execute([...fields(),$id]);flash('Data berhasil diperbarui.');go('list-siswa.php');}catch(InvalidArgumentException $e){flash($e->getMessage());go('form-edit.php?id='.$id);}

@@ -1,0 +1,1 @@
+<?php require 'config.php';$title='Pendaftaran';require 'header.php';?><section class="panel narrow"><p class="eyebrow">FORMULIR ONLINE</p><h1>Pendaftaran siswa baru</h1><p>Semua kolom wajib diisi.</p><form method="post" action="proses-pendaftaran.php"><?php require 'form-siswa.php';?></form></section><?php require 'footer.php';?>
