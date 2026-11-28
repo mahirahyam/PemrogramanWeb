@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS pelanggan(id_pelanggan INTEGER PRIMARY KEY AUTOINCREMENT,nama TEXT NOT NULL,alamat TEXT NOT NULL,no_hp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS layanan(id_layanan INTEGER PRIMARY KEY AUTOINCREMENT,nama_layanan TEXT NOT NULL UNIQUE,harga_per_kg INTEGER NOT NULL CHECK(harga_per_kg>0));
+CREATE TABLE IF NOT EXISTS user(id_user INTEGER PRIMARY KEY AUTOINCREMENT,username TEXT UNIQUE NOT NULL,password TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('admin','kasir')));
+CREATE TABLE IF NOT EXISTS transaksi(id_transaksi INTEGER PRIMARY KEY AUTOINCREMENT,id_pelanggan INTEGER NOT NULL REFERENCES pelanggan(id_pelanggan),id_layanan INTEGER NOT NULL REFERENCES layanan(id_layanan),tanggal_masuk TEXT NOT NULL,tanggal_selesai TEXT NOT NULL,berat REAL NOT NULL CHECK(berat>0),total_harga INTEGER NOT NULL CHECK(total_harga>=0),status TEXT NOT NULL CHECK(status IN ('Proses','Selesai','Sudah Diambil')));
