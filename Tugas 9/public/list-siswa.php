@@ -1,0 +1,6 @@
+<?php require 'fungsi.php'; require 'config.php'; $hasil = $db->query('SELECT * FROM calon_siswa ORDER BY id DESC')->fetchAll(); $judul = 'Data Siswa'; require 'header.php'; ?>
+<div class="heading"><div><h1>Data pendaftar</h1><p>Total: <?= count($hasil) ?> siswa</p></div><a class="btn" href="form-daftar.php">+ Tambah siswa</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>ID</th><th>Nama</th><th>Alamat</th><th>Jenis kelamin</th><th>Agama</th><th>Sekolah asal</th><th>Tindakan</th></tr></thead><tbody>
+<?php if (!count($hasil)): ?><tr><td colspan="7">Belum ada data pendaftar.</td></tr><?php endif; ?>
+<?php foreach ($hasil as $siswa): ?><tr><?php foreach (['id','nama','alamat','jenis_kelamin','agama','sekolah_asal'] as $k): ?><td><?= e($siswa[$k]) ?></td><?php endforeach; ?><td><div class="actions"><a class="btn small secondary" href="form-edit.php?id=<?= e($siswa['id']) ?>">Edit</a><form method="post" action="hapus.php" onsubmit="return confirm('Yakin ingin menghapus data siswa ini?')"><input type="hidden" name="csrf" value="<?= e(csrf()) ?>"><input type="hidden" name="id" value="<?= e($siswa['id']) ?>"><button class="btn small danger">Hapus</button></form></div></td></tr><?php endforeach; ?>
+</tbody></table></div><?php require 'footer.php'; ?>

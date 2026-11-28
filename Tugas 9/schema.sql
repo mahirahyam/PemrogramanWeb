@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS calon_siswa (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ nama TEXT NOT NULL,
+ alamat TEXT NOT NULL,
+ jenis_kelamin TEXT NOT NULL,
+ agama TEXT NOT NULL,
+ sekolah_asal TEXT NOT NULL
+);

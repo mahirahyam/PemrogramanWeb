@@ -1,0 +1,4 @@
+<?php require 'fungsi.php'; require 'config.php'; $judul = 'Beranda'; require 'header.php'; ?>
+<section class="hero"><span class="eyebrow">PENERIMAAN SISWA BARU</span><h1>Mulai perjalanan<br>belajarmu di sini.</h1><p>Daftarkan calon siswa baru dan kelola data pendaftaran dalam satu aplikasi sederhana.</p><a class="btn" href="form-daftar.php">Daftar sekarang</a> <a class="btn secondary" href="list-siswa.php">Lihat pendaftar</a></section>
+<div class="grid"><section class="panel"><h2>01. Pendaftaran</h2><p>Isi identitas dan informasi sekolah asal calon siswa.</p><a href="form-daftar.php">Buka formulir →</a></section><section class="panel"><h2>02. Kelola data</h2><p>Lihat, ubah, dan hapus data calon siswa yang tersimpan.</p><a href="list-siswa.php">Buka daftar siswa →</a></section></div>
+<?php require 'footer.php'; ?>
