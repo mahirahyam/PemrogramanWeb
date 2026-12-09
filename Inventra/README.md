@@ -1,7 +1,7 @@
 # INVENTRA — Sistem Informasi Inventaris Barang
-## Laporan Ujian Praktik Pemrograman Web
-Nama: [Isi nama]  
-NIM: [Isi NIM]  
+## Laporan EAS Pemrograman Web B
+Mahirah Yasmin Aulia Mawahib 
+5025241095 
 Pilihan project: 1 — Inventory Management
 
 ## 1. Pendahuluan
@@ -55,14 +55,13 @@ Inventra/
 │   ├── style.css      # Desain responsif
 │   └── app.js         # Validasi dan konfirmasi hapus
 ├── README.md          # Laporan dan instalasi
-└── PANDUAN_DEMO.md    # Pengujian, screenshot, dan demo
 ```
 
 ## 8. Implementasi dan keamanan
 Aplikasi menggunakan parameter page untuk menentukan halaman. Form mengirimkan data melalui POST. PDO menyiapkan query dengan parameter terikat. Password tersimpan sebagai hash, diperiksa menggunakan password_verify, dan session ID diperbarui setelah login. Token CSRF digunakan untuk permintaan POST. Stok masuk/keluar dijalankan dalam transaksi database dengan penguncian baris agar pembaruan stok dan pencatatan riwayat konsisten.
 
 ## 9. Pengujian
-Pemeriksaan sintaks PHP telah dilakukan. Pengujian fungsional menggunakan server MySQL dan browser belum dilakukan di lingkungan pembuatan. Ikuti PANDUAN_DEMO.md dan catat hasil aktual sebelum pengumpulan.
+Pemeriksaan sintaks PHP telah dilakukan. Pengujian fungsional menggunakan server MySQL dan browser belum dilakukan di lingkungan pembuatan.
 
 ## 10. Kesimpulan
 Inventra dirancang untuk mendigitalisasi pencatatan inventaris dengan fitur CRUD, autentikasi, pencarian, dan pengelolaan stok. Implementasi menggabungkan frontend, backend, dan database sesuai ruang lingkup project Inventory Management. Keberhasilan fungsi perlu dikonfirmasi melalui pengujian lokal.
