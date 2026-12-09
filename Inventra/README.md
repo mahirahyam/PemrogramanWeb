@@ -1,8 +1,10 @@
 # INVENTRA — Sistem Informasi Inventaris Barang
 ## Laporan EAS Pemrograman Web B
-Mahirah Yasmin Aulia Mawahib 
+Mahirah Yasmin Aulia Mawahib
+
 5025241095 
-Pilihan project: 1 — Inventory Management
+
+Pilihan project: 1 - Inventory Management
 
 ## 1. Pendahuluan
 Inventra merupakan aplikasi web untuk membantu pengelolaan inventaris barang. Pencatatan manual dapat menyebabkan kesalahan jumlah stok dan menyulitkan pencarian data. Aplikasi ini menyediakan pengelolaan barang, kategori, supplier, serta pencatatan stok masuk dan keluar dalam satu sistem.
