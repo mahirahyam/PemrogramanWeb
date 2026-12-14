@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Student Management</span>
+        </div>
+        <div class="nav-menu">
+            <a href="#" class="active">Home</a>
+            <a href="#">Students</a>
+            <a href="#">About</a>
+            <a href="#" class="profile-icon"><i class="fa-solid fa-circle-user"></i></a>
+        </div>
+    </nav>
+
+    <!-- Main Container (Layout 2 Kolom) -->
+    <div class="container">
+        
+        <!-- Kolom Kiri: Form Student -->
+        <aside class="card">
+            <h2>Form Student</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="nim">NIM</label>
+                    <input type="text" id="nim" placeholder="Masukkan NIM" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jurusan">Jurusan</label>
+                    <select id="jurusan" required>
+                        <option value="" disabled selected>Pilih Jurusan</option>
+                        <option value="Informatika">Informatika</option>
+                        <option value="Sistem Informasi">Sistem Informasi</option>
+                        <option value="Teknik Komputer">Teknik Komputer</option>
+                        <option value="Manajemen">Manajemen</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan
+                    </button>
+                    <button type="button" class="btn btn-secondary">
+                        <i class="fa-solid fa-ban"></i> Batal
+                    </button>
+                    <button type="reset" class="btn btn-danger">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Kolom Kanan: Data Mahasiswa -->
+        <main class="card">
+            <div class="table-header">
+                <h2>Data Mahasiswa</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="Cari mahasiswa...">
+                    <button type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+
+            <!-- Tabel Data -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Jurusan</th>
+                            <th>Email</th>
+                            <th style="text-align: center;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>231001</td>
+                            <td>Andi Pratama</td>
+                            <td>Informatika</td>
+                            <td>andi@mail.com</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action edit"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action delete"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>231002</td>
+                            <td>Siti Aisyah</td>
+                            <td>Sistem Informasi</td>
+                            <td>siti@mail.com</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action edit"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action delete"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>231003</td>
+                            <td>Budi Santoso</td>
+                            <td>Teknik Komputer</td>
+                            <td>budi@mail.com</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action edit"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action delete"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>231004</td>
+                            <td>Nina Marlina</td>
+                            <td>Manajemen</td>
+                            <td>nina@mail.com</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action edit"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action delete"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>231005</td>
+                            <td>Rizky Pratama</td>
+                            <td>Informatika</td>
+                            <td>rizky@mail.com</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action edit"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action delete"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Footer Tabel & Pagination -->
+            <div class="table-footer">
+                <span class="info-text">Menampilkan 1-5 dari 50 data</span>
+                <div class="pagination">
+                    <button class="page-btn">&laquo;</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">&raquo;</button>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>
