@@ -1,5 +1,12 @@
 <?php
-session_start();
+$sessions = dirname(__DIR__) . '/data/sessions';
+if (!is_dir($sessions) && !mkdir($sessions, 0700, true) && !is_dir($sessions)) {
+    http_response_code(500);
+    exit('Folder data tidak dapat dibuat. Periksa izin tulis proyek.');
+}
+session_name('tugas9');
+session_save_path($sessions);
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax', 'use_strict_mode' => true]);
 function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'); }
 function csrf() { return $_SESSION['csrf'] ??= bin2hex(random_bytes(32)); }
 function cekPost() {

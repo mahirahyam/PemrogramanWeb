@@ -76,7 +76,8 @@ Seluruh kolom identitas wajib diisi. Database dan tabel dibuat otomatis mengguna
 ### 4.3 Struktur proyek
 
 ```text
-pendaftaran-siswa-sqlite/
+Tugas 9/
+├── docs/
 ├── public/
 │   ├── assets/style.css
 │   ├── config.php
@@ -92,7 +93,7 @@ pendaftaran-siswa-sqlite/
 │   ├── header.php
 │   └── footer.php
 ├── data/
-│   └── .gitkeep
+│   └── sessions/ (otomatis)
 ├── schema.sql
 ├── .gitignore
 └── README.md
@@ -154,29 +155,48 @@ $stmt->execute([$id]);
 
 Aplikasi menerapkan validasi kolom wajib dan panjang input, prepared statements untuk mengurangi risiko SQL injection, escaping HTML untuk mengurangi risiko XSS, serta token CSRF pada permintaan yang mengubah data. Aplikasi belum memiliki autentikasi pengguna dan ditujukan sebagai latihan lokal, bukan sistem produksi.
 
-## 6. Tampilan Aplikasi
+## 6. Perbaikan dan Hasil Pengujian
 
-| Halaman | Deskripsi |
-| --- | --- |
-| Beranda | Halaman awal dengan navigasi pendaftaran dan pengelolaan data. |
-| Form pendaftaran | Formulir pengisian identitas calon siswa. |
-| Daftar siswa | Tabel data siswa beserta tindakan edit dan hapus. |
-| Form edit | Formulir pembaruan data siswa yang telah tersimpan. |
-| Konfirmasi hapus | Dialog konfirmasi sebelum data dihapus. |
+Proses edit kini memeriksa jumlah baris yang diperbarui. Jika siswa sudah dihapus saat formulir masih terbuka, aplikasi memberi tahu bahwa data tidak ditemukan.
 
-> Dokumentasi screenshot dapat ditambahkan setelah aplikasi dijalankan pada komputer lokal. Gunakan data siswa fiktif.
+Setiap aplikasi menggunakan sesi PHP tersendiri di luar folder publik. Folder `data` dibuat otomatis dan diabaikan Git agar database, sesi, dan berkas pengguna tetap lokal.
+
+Pengujian dilakukan pada 15 Desember 2026 menggunakan PHP 8.3, PDO SQLite dan Chromium melalui Playwright. Setiap pengujian dimulai dari salinan proyek dengan database kosong dan data fiktif.
+
+| Skenario | Hasil pengamatan | Status |
+|---|---|---|
+| Mendaftarkan Nadia dan Rafi | Dua siswa tampil di tabel. | Lulus |
+| Mengedit nama Rafi | Nama berubah menjadi Rafi Akbar Putra. | Lulus |
+| Membatalkan lalu menyetujui penghapusan | Jumlah tetap dua setelah dibatalkan dan menjadi satu setelah dikonfirmasi. | Lulus |
+| Mengirim ulang perubahan untuk ID yang sudah dihapus | Pesan data tidak ditemukan muncul. Form edit untuk ID tersebut juga ditolak. | Lulus |
+| Mengirim permintaan hapus tanpa token CSRF | Server menolak permintaan dengan HTTP 403. | Lulus |
+| Membuka beranda, formulir dan daftar pada lebar 375 piksel | Halaman tidak melebar di luar layar. | Lulus |
+
+### Dokumentasi tampilan
+
+| Beranda | Formulir pendaftaran |
+|---|---|
+| ![Beranda](docs/beranda.png) | ![Formulir pendaftaran](docs/form.png) |
+
+| Dua siswa terdaftar | Edit identitas |
+|---|---|
+| ![Dua siswa terdaftar](docs/daftar.png) | ![Edit identitas](docs/edit.png) |
+
+| Hasil penghapusan |
+|---|
+| ![Hasil penghapusan](docs/hapus.png) |
 
 ## 7. Cara Menjalankan Aplikasi
 
 1. Instal PHP 8.x dan tambahkan folder PHP ke PATH Windows.
 2. Periksa konfigurasi dengan `php --ini`. Jika belum ada `php.ini`, salin `php.ini-development` menjadi `php.ini`.
 3. Aktifkan `extension_dir = "ext"` dan `extension=pdo_sqlite` pada `php.ini`.
-4. Buka folder proyek di Visual Studio Code, lalu jalankan perintah berikut melalui terminal PowerShell:
+4. Buka folder `Tugas 9` di Visual Studio Code, lalu jalankan perintah berikut melalui terminal PowerShell:
 
 ```powershell
 php -v
 php -m | Select-String pdo_sqlite
-php -S localhost:8000 -t public
+php -S 127.0.0.1:8309 -t public
 ```
 
-5. Buka [http://localhost:8000](http://localhost:8000) di browser. Database dibuat otomatis tanpa import manual. Tekan `Ctrl+C` untuk menghentikan server.
+5. Buka [http://127.0.0.1:8309](http://127.0.0.1:8309) di browser. Database dibuat otomatis tanpa import manual. Tekan `Ctrl+C` untuk menghentikan server.

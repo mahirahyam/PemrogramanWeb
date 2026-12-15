@@ -1,5 +1,12 @@
 <?php
-session_start();
+$sessions = dirname(__DIR__) . '/data/sessions';
+if (!is_dir($sessions) && !mkdir($sessions, 0700, true) && !is_dir($sessions)) {
+    http_response_code(500);
+    exit('Folder data tidak dapat dibuat. Periksa izin tulis proyek.');
+}
+session_name('tugas11');
+session_save_path($sessions);
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax', 'use_strict_mode' => true]);
 date_default_timezone_set('Asia/Jakarta');
 if (!in_array('sqlite', PDO::getAvailableDrivers())) { http_response_code(500); exit('Aktifkan extension=pdo_sqlite pada php.ini.'); }
 $db = new PDO('sqlite:'.__DIR__.'/../data/laundry.sqlite', null, null, [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);

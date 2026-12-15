@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f6fb; color: #182747; font: 16px/1.5 "Segoe UI", sans-serif; }
+.wrap { width: min(1080px, 92%); margin: auto; }
+header { background: white; border-bottom: 1px solid #dfe4f2; }
+header .wrap, section, nav, form, nav a { display: flex; align-items: center; gap: 12px; }
+header .wrap { padding: 18px 0; font-size: 19px; font-weight: 700; }
+section { margin: 42px 0 26px; justify-content: space-between; flex-wrap: wrap; }
+small { color: #304fc5; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.6px; }
+h1 { margin: 4px 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -1px; }
+a { color: #304fc5; font-weight: 600; }
+nav a, button, input { font: inherit; border-radius: 9px; border: 1px solid #cfd7e8; padding: 10px 17px; background: white; }
+nav a, button { font-weight: 600; text-decoration: none; cursor: pointer; color: #304fc5; }
+nav a:hover, button:hover { background: #edf1ff; }
+.primary { background: #304fc5; border-color: #304fc5; color: white; }
+.primary:hover { background: #203997; }
+article { background: white; border: 1px solid #dfe4f2; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 22px #25396808; }
+form { padding: 22px; flex-wrap: wrap; font-size: 15px; }
+input { min-width: 0; width: 310px; color: inherit; }
+strong { margin-left: auto; border-radius: 18px; background: #edf1ff; color: #2b49b8; font-size: 14px; padding: 5px 14px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th, td { padding: 14px 24px; border-top: 1px solid #e6ebf5; }
+th { background: #f4f6fb; color: #52617e; font-size: 14px; }
+td:nth-child(3) { font-weight: 600; }
+td:first-child, p { color: #52617e; }
+tbody tr:hover { background: #f8faff; }
+p { margin-bottom: 36px; font-size: 14px; }
+@media (max-width: 680px) {
+    section { margin: 24px 0 18px; }
+    nav a { font-size: 14px; padding: 10px 13px; }
+    form { padding: 14px; }
+    input { width: calc(100% - 84px); }
+    th, td { padding: 12px; }
+}

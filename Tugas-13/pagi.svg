@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300">
+  <defs>
+    <path id="tree" d="M0 0 Q-23 -15 0 -97 Q23 -15 0 0 M0 -30V12" stroke="currentColor" stroke-width="3" fill="currentColor"/>
+  </defs>
+  <circle cx="350" cy="107" r="68" fill="#ffc571"/>
+  <path d="M0 154 Q85 48 225 143 Q327 207 500 80 V300H0" fill="#629b88"/>
+  <path d="M0 120 Q96 116 271 205 L500 270V300H0" fill="#357968"/>
+  <path d="M500 134 Q277 162 70 300H500" fill="#a4c592"/>
+  <path d="M440 300 Q181 247 406 187 Q277 216 284 239 Q282 260 97 300" fill="#ffdfa1"/>
+  <g color="#14483f">
+    <use href="#tree" x="80" y="200"/>
+    <use href="#tree" transform="translate(115 211) scale(.7)"/>
+    <use href="#tree" transform="translate(443 191) scale(.8)"/>
+    <use href="#tree" transform="translate(467 183) scale(.55)"/>
+    <path d="M0 171 Q81 176 247 252 L0 330 M500 223 Q408 236 359 300H500" fill="currentColor"/>
+  </g>
+  <path d="M170 59q9 0 14 8q6-8 15-8 M202 40q6 0 10 5q5-5 10-5" fill="none" stroke="#fff3cf" stroke-width="3"/>
+</svg>

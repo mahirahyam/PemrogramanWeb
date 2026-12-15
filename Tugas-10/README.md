@@ -93,22 +93,48 @@ $db->prepare('DELETE FROM calon_siswa WHERE id=?')->execute([$id]);
 ### Login dan statistik
 Login memeriksa hash menggunakan `password_verify()` dan memperbarui ID session setelah autentikasi. Fungsi `require_admin()` melindungi halaman pengelolaan. Statistik menggunakan `COUNT(*)` dan `GROUP BY jenis_kelamin`. Output teks di-escape dengan `htmlspecialchars()`.
 
-## 6. Tampilan aplikasi
-| Halaman | Fungsi |
-|---|---|
-| Beranda | Informasi alur dan total pendaftar |
-| Pendaftaran | Form identitas siswa |
-| Statistik | Total dan distribusi jenis kelamin |
-| Login | Autentikasi petugas |
-| Dashboard | Tabel, pencarian, tambah, edit, hapus |
-| Edit | Memperbarui identitas siswa |
+## 6. Perbaikan dan Hasil Pengujian
 
-Tambahkan screenshot hasil menjalankan halaman-halaman tersebut di sini sebelum pengumpulan. Screenshot belum disertakan karena pengujian browser dengan SQLite belum dilakukan.
+Folder penyimpanan kini dibuat sebelum koneksi SQLite dibuka. Validasi panjang teks menghitung karakter agar nama dengan huruf beraksen tidak ditolak hanya karena ukuran byte.
+
+Setiap aplikasi menggunakan sesi PHP tersendiri di luar folder publik. Folder `data` dibuat otomatis dan diabaikan Git agar database, sesi, dan berkas pengguna tetap lokal.
+
+Pengujian dilakukan pada 15 Desember 2026 menggunakan PHP 8.3, PDO SQLite dan Chromium melalui Playwright. Setiap pengujian dimulai dari salinan proyek dengan database kosong dan data fiktif.
+
+| Skenario | Hasil pengamatan | Status |
+|---|---|---|
+| Menjalankan aplikasi tanpa folder data | SQLite dan akun admin dibuat otomatis. | Lulus |
+| Mendaftarkan dua siswa melalui halaman publik | Statistik menunjukkan satu siswa laki-laki dan satu perempuan, masing-masing 50%. | Lulus |
+| Membuka daftar tanpa sesi dan mencoba kata sandi salah | Pengunjung diarahkan ke login dan kata sandi salah ditolak. | Lulus |
+| Masuk sebagai admin dan mencari Rafi | Tabel menampilkan satu hasil dari dua pendaftar. | Lulus |
+| Mengedit nama, membatalkan hapus, lalu mengonfirmasi hapus | Nama baru tampil. Jumlah siswa berubah dari dua menjadi satu hanya setelah konfirmasi. | Lulus |
+| Menghapus tanpa token CSRF | Server mengembalikan HTTP 400. | Lulus |
+| Keluar lalu membuka daftar siswa | Form login kembali muncul. | Lulus |
+| Membuka beranda, formulir dan daftar pada lebar 375 piksel | Halaman tidak melebar di luar layar. | Lulus |
+
+### Dokumentasi tampilan
+
+| Beranda | Pendaftaran publik |
+|---|---|
+| ![Beranda](docs/beranda.png) | ![Pendaftaran publik](docs/form.png) |
+
+| Statistik siswa | Login admin |
+|---|---|
+| ![Statistik siswa](docs/statistik.png) | ![Login admin](docs/login.png) |
+
+| Daftar siswa | Edit siswa |
+|---|---|
+| ![Daftar siswa](docs/daftar.png) | ![Edit siswa](docs/edit.png) |
+
+| Hasil penghapusan |
+|---|
+| ![Hasil penghapusan](docs/hapus.png) |
 
 ## 7. Struktur folder dan cara menjalankan
 ```text
-sipensis/
-├── data/.gitkeep
+Tugas-10/
+├── docs/
+├── data/ (otomatis)
 ├── public/
 │   ├── config.php
 │   ├── index.php
@@ -129,14 +155,14 @@ sipensis/
 └── README.md
 ```
 
-Persyaratan: PHP 8.1+ dengan PDO SQLite aktif. Tidak memerlukan XAMPP, MySQL, atau Composer. Pastikan folder `data` dapat ditulis.
+Persyaratan: PHP 8.1+ dengan PDO SQLite aktif. Tidak memerlukan XAMPP, MySQL, atau Composer. Pastikan PHP dapat membuat folder `data` di dalam proyek.
 
 ```powershell
 php -v
 php -m | Select-String pdo_sqlite
-php -S localhost:8000 -t public
+php -S 127.0.0.1:8310 -t public
 ```
 
-Jika PDO SQLite belum aktif, jalankan `php --ini`, buka php.ini dan aktifkan `extension=pdo_sqlite` (serta `extension_dir = "ext"` bila diperlukan pada Windows). Buka http://localhost:8000. Database dibuat otomatis pada akses pertama.
+Jika PDO SQLite belum aktif, jalankan `php --ini`, buka php.ini dan aktifkan `extension=pdo_sqlite` (serta `extension_dir = "ext"` bila diperlukan pada Windows). Buka http://127.0.0.1:8310. Database dibuat otomatis pada akses pertama.
 
 Akun demo lokal: username `admin`, password `admin123`. Jangan gunakan kredensial ini untuk deployment publik; aplikasi dibuat untuk praktikum lokal. Jangan menggunakan data pribadi asli untuk demonstrasi.

@@ -1,6 +1,8 @@
 # Laporan Tugas Pemrograman Web
 ## CRUD Upload Pas Foto Pelengkap Pendaftaran Siswa
 
+| Identitas | Keterangan |
+|---|---|
 | Nama | Mahirah Yasmin Aulia Mawahib |
 | NRP / NIM | 5025241095 |
 | Kelas | B |
@@ -83,17 +85,44 @@ Setelah penyimpanan, halaman bukti menampilkan nomor pendaftaran, biodata dan fo
 ### 6. Keamanan dan batasan
 Prepared statements, escaping HTML, token CSRF, validasi file dan nama acak digunakan untuk mengurangi risiko umum. Aplikasi merupakan demonstrasi lokal tanpa autentikasi; jangan membuka server ke internet atau memasukkan data siswa asli. Penghapusan file dan transaksi database bukan operasi atomik lintas sistem penyimpanan.
 
-## VI. Tampilan Aplikasi
-Tambahkan screenshot hasil eksekusi sendiri pada bagian berikut:
-- Halaman daftar siswa dan foto.
-- Form tambah siswa dan preview foto.
-- Form edit siswa.
-- Bukti pendaftaran.
+## VI. Perbaikan dan Hasil Pengujian
+
+Validasi server memeriksa tipe dan dimensi gambar sebelum menghitung rasio. Saat pilihan file dikosongkan, pratinjau kembali ke foto yang tersimpan. Batas panjang biodata di server disamakan dengan formulir, yaitu 200 karakter per kolom.
+
+Setiap aplikasi menggunakan sesi PHP tersendiri di luar folder publik. Folder `data` dibuat otomatis dan diabaikan Git agar database, sesi, dan berkas pengguna tetap lokal.
+
+Pengujian dilakukan pada 15 Desember 2026 menggunakan PHP 8.3, PDO SQLite dan Chromium melalui Playwright. Setiap pengujian dimulai dari salinan proyek dengan database kosong dan data fiktif.
+
+| Skenario | Hasil pengamatan | Status |
+|---|---|---|
+| Mengunggah teks bernama gagal.png dan gambar 400 x 400 piksel | Server menolak isi berkas yang salah dan rasio persegi. | Lulus |
+| Mengunggah PNG 300 x 400 piksel | Pratinjau muncul dan bukti bernomor PPDB-00001 diterbitkan. | Lulus |
+| Memeriksa tampilan media cetak di Chromium | Navigasi disembunyikan dan bukti pendaftaran tetap terlihat. | Lulus |
+| Mengedit nama tanpa memilih foto baru | Nama diperbarui dan nama berkas PNG tetap sama. | Lulus |
+| Memilih foto baru lalu mengosongkan pilihan | Pratinjau kembali ke foto tersimpan. | Lulus |
+| Mengganti PNG dengan JPEG | Folder gambar hanya berisi satu JPEG. PNG lama terhapus. | Lulus |
+| Mencari Nadia lalu menghapus siswa | Satu hasil ditemukan. Setelah dihapus, tabel dan folder foto kosong serta URL foto lama mengembalikan HTTP 404. | Lulus |
+| Membuka formulir dan daftar pada lebar 375 piksel | Halaman tidak melebar di luar layar. | Lulus |
+
+### Dokumentasi tampilan
+
+| Pratinjau foto PNG | Penolakan foto persegi |
+|---|---|
+| ![Pratinjau foto PNG](docs/form.png) | ![Penolakan foto persegi](docs/validasi.png) |
+
+| Bukti pendaftaran | Daftar siswa |
+|---|---|
+| ![Bukti pendaftaran](docs/bukti.png) | ![Daftar siswa](docs/daftar.png) |
+
+| Penggantian foto JPEG |
+|---|
+| ![Penggantian foto JPEG](docs/edit.png) |
 
 ## VII. Struktur Proyek dan Cara Menjalankan
 ```text
-crud-upload/
-├── data/images/.gitkeep
+Tugas-12/
+├── docs/
+├── data/images/ (otomatis)
 ├── public/
 │   ├── index.php
 │   ├── style.css
@@ -104,8 +133,10 @@ crud-upload/
 ```
 Persyaratan: PHP 8.x dengan PDO SQLite dan Fileinfo. Pastikan `file_uploads=On`, `upload_max_filesize=2M` atau lebih, serta `post_max_size` lebih besar dari batas file.
 
-Buka folder proyek di VS Code, lalu jalankan:
+Buka folder `Tugas-12` di VS Code, lalu jalankan:
 ```powershell
-php -S localhost:8000 -t public
+php -d "upload_tmp_dir=$env:TEMP" -S 127.0.0.1:8312 -t public
 ```
-Buka http://localhost:8000. Database dibuat otomatis. Jika port digunakan proyek lain, gunakan 8003.
+Buka http://127.0.0.1:8312. Database dibuat otomatis.
+
+Opsi `upload_tmp_dir` menggunakan folder sementara Windows yang dapat ditulis PHP selama proses unggah. Tidak perlu mengubah `php.ini` untuk pengaturan ini.
